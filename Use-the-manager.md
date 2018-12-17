@@ -1,5 +1,3 @@
-# Use the manager
-
 The `PersistentDynamicManager<SchemeDefinition>` is responsible to add, update, delete and list schemes dynamically managed.
 And persist changes to the underlying database.
 
