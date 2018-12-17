@@ -1,3 +1,3 @@
-* Setup
-* Use the manager
-* Load balancing scenario
+* [Setup](../Setup)
+* [Use the manager](../Use-the-manager)
+* [Load balancing scenario](../Load-balancing-scenario)
