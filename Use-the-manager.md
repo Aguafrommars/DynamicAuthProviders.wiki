@@ -179,5 +179,5 @@ public class HomeController : Controller
             CallbackPath = definition.Options is RemoteAuthenticationOptions remote ? remote.CallbackPath : null
         }));
     }
-
+}
 ```
