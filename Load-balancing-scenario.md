@@ -1,5 +1,3 @@
-# Load balancing scenario
-
 The package contains two version of the dynamic manager: `PersistentDynamicManager<TSchemeDefinition>` and `NoPersistentDynamicManager<TSchemeDefinition>`.
 
 You can use an instance `NoPersistentDynamicManager<TSchemeDefinition>` to update the schemes configuration locally when receiving a notification sent by the Pub/Subscribe mechanisme of your choice :
