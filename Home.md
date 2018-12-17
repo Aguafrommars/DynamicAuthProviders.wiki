@@ -1,1 +1,3 @@
-Welcome to the DymamicAuthProviders wiki!
+* Setup
+* Use the manager
+* Load balancing scenario
