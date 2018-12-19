@@ -21,18 +21,18 @@ public class SchemeChangeSubscriber
     /// <returns></returns>
     public async Task OnSchemeChange(SchemeChange change)
     {
-        SchemeDefinition definition = null;
-        if (change.Kind == SchemeChangeKind.Deleted || (definition = await _store.FindBySchemeAsync(change.Scheme)) == null)
+        var definition = await  _store.FindBySchemeAsync(change.Scheme);
+        switch(change.Kind)
         {
-            await _manager.RemoveAsync(change.Scheme);
-        }
-        else if (change.Kind == SchemeChangeKind.Added)
-        {
-            await _manager.AddAsync(definition);
-        }
-        else
-        {
-            await _manager.UpdateAsync(definition);
+            case SchemeChangeKind.Added:
+                await _manager.AddAsync(definition);
+                break;
+            case SchemeChangeKind.Updated:
+                await _manager.UpdateAsync(definition);
+                break;
+            case SchemeChangeKind.Deleted:
+                await _manager.RemoveAsync(change.Scheme);
+                break;
         }
     }
 }
