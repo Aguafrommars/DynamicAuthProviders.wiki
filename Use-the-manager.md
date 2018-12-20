@@ -87,19 +87,7 @@ public class HomeController : Controller
         var definition = await _manager.FindBySchemeAsync(scheme);
         if (definition == null)
         {
-            // The scheme can be the default one, but not yet saved in the store
-            var schemes = await _signInManager.GetExternalAuthenticationSchemesAsync();
-            var authenticationScheme = schemes.FirstOrDefault(s => s.Name == scheme);
-            if (authenticationScheme == null)
-            {
-                return NotFound();
-            }
-            model = new AuthenticationViewModel
-            {
-                Scheme = authenticationScheme.Name,
-                DisplayName = authenticationScheme.DisplayName,
-                HandlerType = authenticationScheme.HandlerType.Name
-            };
+            return NotFound();
         }
         else
         {
@@ -110,15 +98,9 @@ public class HomeController : Controller
                 HandlerType = definition.HandlerType.Name
             };
 
-            if (definition.Options is OAuthOptions oAuthOptions) // GoogleOptions is OAuthOptions
-            {
-                model.ClientId = oAuthOptions.ClientId;
-                model.ClientSecret = oAuthOptions.ClientSecret;
-            }
-            else
-            {
-                return Error();
-            }
+            var oAuthOptions = definition.Options as OAuthOptions; // GoogleOptions is OAuthOptions
+            model.ClientId = oAuthOptions.ClientId;
+            model.ClientSecret = oAuthOptions.ClientSecret;
         }
 
         return View(model);
@@ -134,10 +116,7 @@ public class HomeController : Controller
             var definition = await _manager.FindBySchemeAsync(model.Scheme);
             if (definition == null)
             {
-                // The scheme is not yet saved, add it to the store
-                await Create(model);
-
-                return View(model);
+                return NotFound();
             }
 
             if (definition.Options is OAuthOptions oAuthOptions) // GoogleOptions is OAuthOptions
@@ -158,6 +137,12 @@ public class HomeController : Controller
     [Route("Delete/{scheme}")]
     public async Task<IActionResult> Delete(string scheme)
     {
+        var definition = await _manager.FindBySchemeAsync(scheme);
+        if (definition == null)
+        {
+            return NotFound();
+        }
+
         await _manager.RemoveAsync(scheme);
         return RedirectToAction("List");
     }
