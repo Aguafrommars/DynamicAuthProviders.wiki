@@ -1,5 +1,3 @@
-# Aguacongas.AspNetCore.Authentication.RavenDb
-
 To use the RavenDb store instead of EntityFramework:
 
 * add a package reference to Aguacongas.AspNetCore.Authentication.RavenDb in your project.
