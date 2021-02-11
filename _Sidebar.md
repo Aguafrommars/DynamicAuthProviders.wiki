@@ -3,4 +3,5 @@
 * [Use the manager](Use-the-manager)
 * [Load balancing scenario](Load-balancing-scenario)
 * [Redis store](Redis-store)
+* [RavenDB store](RavenDB-store)
 * [Extend](Extend)
