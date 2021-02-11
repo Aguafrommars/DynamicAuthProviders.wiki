@@ -1,6 +1,9 @@
 # Aguacongas.AspNetCore.Authentication.RavenDb
 
-## Setup
+To use the RavenDb store instead of EntityFramework:
+
+* add a package reference to Aguacongas.AspNetCore.Authentication.RavenDb in your project.
+* use one of AddRavenDbStorekStoreextension method to setup your repository.
 
 We need a `IDocumentStore`to be registered in DI. 
 
